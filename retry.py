@@ -18,7 +18,7 @@ images = compute.list_images(
     sort_by="TIMECREATED", sort_order="DESC",
 ).data
 
-for attempt in range(1, 71):  # ~5h50m, every 5 minutes
+for attempt in range(1, 701):  # ~5h50m, every 30 seconds
     instances = compute.list_instances(compartment_id=tenancy).data
     for inst in instances:
         if inst.display_name == "flashall" and inst.lifecycle_state not in ("TERMINATED", "TERMINATING"):
@@ -45,5 +45,5 @@ for attempt in range(1, 71):  # ~5h50m, every 5 minutes
         else:
             print(f"Error {e.status}: {e.message}", flush=True)
             sys.exit(1)
-    time.sleep(300)
+    time.sleep(30)
 print("Loop finished, next scheduled run will continue", flush=True)
