@@ -1,8 +1,11 @@
 name: Oracle A1 retry
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "0 */2 * * *"
   workflow_dispatch:
+concurrency:
+  group: oracle-a1-retry
+  cancel-in-progress: false
 jobs:
   retry:
     runs-on: ubuntu-latest
